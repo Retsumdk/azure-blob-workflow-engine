@@ -1,51 +1,36 @@
-#!/usr/bin/env bun
-/**
- * azure-blob-workflow-engine - Azure Blob Storage workflow engine for orchestrating file-based data pipelines
- * Built by Retsumdk
- */
-
-import { Command } from "commander";
-import { existsSync, readFileSync } from "fs";
-import { join } from "path";
-
-interface Config {
-  apiKey?: string;
-  baseUrl: string;
-  timeout: number;
-  retries: number;
-}
-
-const DEFAULTS: Config = {
-  baseUrl: "https://api.example.com",
-  timeout: 30000,
-  retries: 3,
-};
-
-function loadConfig(): Config {
-  const cfgPath = join(process.cwd(), "config.json");
-  if (existsSync(cfgPath)) {
-    try {
-      return { ...DEFAULTS, ...JSON.parse(readFileSync(cfgPath, "utf-8")) };
-    } catch { /* ignore */ }
-  }
-  return { ...DEFAULTS };
-}
-
-async function main(cfg: Config) {
-  console.log(`[${name}] Connected to ${cfg.baseUrl}`);
-  console.log(`[${name}] Timeout: ${cfg.timeout}ms | Retries: ${cfg.retries}`);
-  // TODO: implement your logic here
-  console.log(`[${name}] Done.`);
-}
-
-const program = new Command();
-program.name("azure-blob-workflow-engine").description("Azure Blob Storage workflow engine for orchestrating file-based data pipelines").version("1.0.0")
-  .option("-c, --config <path>", "Config file path", "config.json")
-  .option("-v, --verbose", "Verbose mode")
-  .action(async (opts) => {
-    const cfg = loadConfig();
-    if (opts.verbose) console.log("Verbose mode on");
-    try { await main(cfg); }
-    catch (e) { console.error(`Error: ${e}`); process.exit(1); }
-  });
-program.parse(process.argv);
+export type {
+  BlobMeta,
+  BlobContents,
+  BlobStore,
+  PutOptions,
+  Logger,
+  TaskDef,
+  WorkflowDef,
+  TaskContext,
+  TaskHandler,
+  TaskRegistry,
+  TaskStatus,
+  TaskResult,
+  RunStatus,
+  RunReport,
+} from "./types.js";
+export { WorkflowError } from "./errors.js";
+export type { WorkflowErrorCode } from "./errors.js";
+export { BlobStoreError } from "./errors.js";
+export type { BlobErrorCode } from "./errors.js";
+export { MemoryBlobStore } from "./blob/memory.js";
+export { LocalBlobStore, contentTypeForExtension } from "./blob/local.js";
+export { AzureBlobStore, buildSharedKeyAuth, parseListBlobsXml } from "./blob/azure.js";
+export type { AzureBlobConfig, ListedBlob, ListBlobsResult } from "./blob/azure.js";
+export { createBlobStore } from "./blob/index.js";
+export { consoleLogger, silentLogger } from "./logger.js";
+export { fnv1a32Hex } from "./hash.js";
+export { validateDag, detectCycle, topologicalOrder, topoSort } from "./dag.js";
+export { WorkflowEngine, builtinHandlers } from "./engine.js";
+export type { EngineOptions, RunOptions as EngineRunOptions } from "./engine.js";
+export { transformBytes, filterLines, textStats } from "./builtins.js";
+export type { TransformOp } from "./builtins.js";
+export { saveCheckpoint, loadCheckpoint, checkpointKey, artifactKey } from "./checkpoint.js";
+export type { Checkpoint } from "./checkpoint.js";
+export { run as cliRun, parseParams, parseRunOptions, renderWorkflowJson, formatReport } from "./cli.js";
+export { runDemo as runBuiltInDemo } from "./demo.js";

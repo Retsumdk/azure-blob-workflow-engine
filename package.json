@@ -1,17 +1,57 @@
 {
   "name": "azure-blob-workflow-engine",
-  "description": "Azure Blob Storage workflow engine for orchestrating file-based data pipelines",
   "version": "1.0.0",
+  "description": "TypeScript workflow engine that orchestrates file-based data pipelines over Azure Blob Storage (memory:// and file:// stores included for tests and local runs)",
+  "license": "MIT",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "bin": {
+    "abwe": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "azure",
+    "blob-storage",
+    "workflow-engine",
+    "dag",
+    "pipeline",
+    "data-engineering",
+    "task-orchestration",
+    "checkpointing",
+    "typescript"
+  ],
   "scripts": {
+    "build": "tsc",
     "test": "bun test",
-    "build": "tsc"
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "demo": "node dist/cli.js demo",
+    "prepare": "tsc"
   },
-  "dependencies": {
-    "commander": "^11.1.0"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retsumdk/azure-blob-workflow-engine.git"
   },
+  "bugs": {
+    "url": "https://github.com/Retsumdk/azure-blob-workflow-engine/issues"
+  },
+  "homepage": "https://github.com/Retsumdk/azure-blob-workflow-engine#readme",
   "devDependencies": {
-    "bun-types": "^1.0.0",
-    "typescript": "^5.3.0"
+    "@types/node": "22",
+    "bun-types": "^1.4.3",
+    "typescript": "^5.7.2"
   }
 }

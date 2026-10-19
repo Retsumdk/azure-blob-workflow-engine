@@ -1,0 +1,7 @@
+{
+  "id": "local-pipeline",
+  "tasks": [
+    { "id": "write-raw", "handler": "blob-put", "input": { "key": "raw/report.txt", "text": "quarterly figures\n42\n7" }, "artifact": "written" },
+    { "id": "summarize", "handler": "blob-append", "input": { "key": "processed/summary.txt", "prefix": "lines=3" }, "dependencies": ["write-raw"], "artifact": "summary" }
+  ]
+}

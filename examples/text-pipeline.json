@@ -1,0 +1,8 @@
+{
+  "name": "text-pipeline",
+  "tasks": [
+    { "id": "extract", "handler": "echo", "params": { "text": "alpha\nbeta\ngamma\n" } },
+    { "id": "shout", "handler": "transform", "dependsOn": ["extract"], "params": { "op": "uppercase" } },
+    { "id": "ingest", "handler": "write", "dependsOn": ["shout"], "params": { "key": "out/shout.txt" } }
+  ]
+}
